@@ -10,7 +10,7 @@
 // COMPLETAR: confirmar el mes en que se fijaron estos precios.
 export const PRICES_UPDATED = "noviembre de 2026";
 
-/** Nombre del ícono (el dibujo se elige en app/page.tsx). */
+/** Nombre del ícono (el dibujo se elige en app/components/PlanCard.tsx). */
 export type PlanIcon =
   | "rocket"
   | "party"

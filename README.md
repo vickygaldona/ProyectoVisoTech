@@ -47,6 +47,19 @@ npm run build   # genera la versión de producción
 npm run start   # sirve esa versión (después de build)
 ```
 
+### Dónde está cada cosa
+
+| Para cambiar… | Editá |
+| --- | --- |
+| Servicios, precios y fecha de los precios | `app/data/plans.ts` |
+| Demos del portfolio (imagen, video, link) | `app/data/demos.ts` |
+| Preguntas frecuentes | `app/data/faq.ts` |
+| Testimonios | `app/data/testimonials.ts` |
+| Nombres, WhatsApp y fotos del equipo | `app/lib/contacts.ts` |
+| Mail y redes | `app/site-links.ts` |
+| Cada sección de la página | `app/components/` (`Hero.tsx`, `ServicesGrid.tsx`, `Portfolio.tsx`, `AboutUs.tsx`, `ContactForm.tsx`, `Footer.tsx`, etc.) |
+| Orden de las secciones | `app/page.tsx` |
+
 **Google Analytics (opcional):** para medir visitas, creá un archivo `.env.local` en la raíz con tu ID de medición de GA4. Si no lo definís, Analytics simplemente no se carga.
 
 ```

@@ -27,7 +27,7 @@ Si falta un dato (precios, fotos, testimonios, etc.), dejar un texto de ejemplo 
 
 ## F. Orden del código
 - [x] 13. Precios y planes a app/data/plans.ts, con "Desde" y fecha de referencia (PRICES_UPDATED)
-- [ ] 14. Partir app/page.tsx en componentes dentro de app/components/
+- [x] 14. app/page.tsx partido en app/components/, app/lib/ y app/data/demos.ts (mismo código, verificado con build y capturas)
 
 ## G. Revisión final
 - [ ] 15. Política de privacidad menciona Google Analytics y fechas al día
