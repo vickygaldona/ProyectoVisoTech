@@ -30,7 +30,7 @@ Si falta un dato (precios, fotos, testimonios, etc.), dejar un texto de ejemplo 
 - [x] 14. app/page.tsx partido en app/components/, app/lib/ y app/data/demos.ts (mismo código, verificado con build y capturas)
 
 ## G. Revisión final
-- [ ] 15. Política de privacidad menciona Google Analytics y fechas al día
+- [x] 15. Privacidad: Google Analytics, cookies, formulario y correo; términos: precios "Desde" y correo. Fechas al 30/11/2026
 - [ ] 16. Lista final de lo que tienen que aportar (fotos, logo, testimonios, datos del FAQ)
 
 ## Para hacer ustedes (no es código)

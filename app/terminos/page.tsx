@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { EMAIL } from "../site-links";
+import { PRICES_UPDATED } from "../data/plans";
 
 export const metadata: Metadata = {
   title: "Términos y condiciones | VisoTech",
@@ -7,7 +9,7 @@ export const metadata: Metadata = {
     "Condiciones de uso del sitio web de VisoTech, el contenido de las propuestas y el alcance de la información publicada.",
 };
 
-const UPDATED = "15 de octubre de 2026";
+const UPDATED = "30 de noviembre de 2026";
 
 function Section({
   title,
@@ -56,8 +58,8 @@ export default function TerminosPage() {
           <p>
             VisoTech es un proyecto de desarrollo web de Santiago y Victoria, con
             base en San Rafael, Mendoza, Argentina. Podés contactarnos por
-            WhatsApp: Santiago al +54 9 2625 649736 o Victoria al
-            +54 9 2604 811080.
+            WhatsApp (Santiago al +54 9 2625 649736 o Victoria al
+            +54 9 2604 811080) o por correo a {EMAIL}.
           </p>
         </Section>
 
@@ -74,9 +76,12 @@ export default function TerminosPage() {
 
         <Section title="3. Presupuestos y propuestas">
           <p>
-            Los precios dependen de cada proyecto y no figuran en el sitio. Las
-            propuestas en PDF y la información de cada servicio son orientativas
-            y no constituyen una oferta definitiva ni un contrato.
+            Los precios que se muestran en el sitio son de referencia: indican
+            desde cuánto cuesta cada servicio, están actualizados a{" "}
+            {PRICES_UPDATED} y el valor final depende del alcance de cada
+            proyecto. Las propuestas en PDF y la información de cada servicio
+            son orientativas y no constituyen una oferta definitiva ni un
+            contrato.
           </p>
           <p>
             Las condiciones concretas de un trabajo (alcance, precio, plazos,
