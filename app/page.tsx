@@ -1291,6 +1291,7 @@ function pad2(n: number): string {
 const DEMO_SLIDES: Slide[] = [
   {
     image: "/imagen1.webp",
+    video: "/demos/carnet.mp4",
     href: "https://carolinagarcia.com.ar",
     title: "Carnet de Manipulación de Alimentos",
     caption: "Landing de un curso de certificación en San Rafael.",
@@ -1298,6 +1299,7 @@ const DEMO_SLIDES: Slide[] = [
   },
   {
     image: "/imagen2.webp",
+    video: "/demos/carolina-garcia.mp4",
     href: "https://www.carolinagarcia.com.ar",
     title: "Carolina García",
     caption: "Sitio web profesional.",
@@ -1305,6 +1307,7 @@ const DEMO_SLIDES: Slide[] = [
   },
   {
     image: "/imagen3.webp",
+    video: "/demos/danger-fitness.mp4",
     href: "https://danger-fitness-web.netlify.app",
     title: "Danger Fitness",
     caption: "Sitio web de entrenamiento.",
@@ -1312,6 +1315,7 @@ const DEMO_SLIDES: Slide[] = [
   },
   {
     image: "/imagen4.webp",
+    video: "/demos/bautismo.mp4",
     href: "https://bautismo-lian.netlify.app",
     title: "Invitación de Bautismo",
     caption: "Invitación digital para eventos.",
@@ -1319,6 +1323,7 @@ const DEMO_SLIDES: Slide[] = [
   },
   {
     image: "/imagen5.webp",
+    video: "/demos/vivero-el-paraiso.mp4",
     href: "https://vivero-el-paraiso.netlify.app",
     title: "Vivero El Paraíso",
     caption: "Sitio web con catálogo de plantas de vid y frutos secos.",
