@@ -7,7 +7,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import * as React from "react";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import {
   motion,
   MotionConfig,
@@ -1829,7 +1829,9 @@ const PlansCoverflow: React.FC = () => {
 
   const [selected, setSelected] = React.useState(0);
 
-  reduceRef.current = Boolean(reduce);
+  React.useEffect(() => {
+    reduceRef.current = Boolean(reduce);
+  }, [reduce]);
 
   /** Tarjeta entera más cercana, llevada de vuelta al rango 0..count-1. */
   const indexAt = React.useCallback(
@@ -2447,9 +2449,9 @@ const IndexListCarousel: React.FC<IndexListCarouselProps> = ({
     };
   }, [autoplay, n]);
 
-  const touch = () => {
+  const touch = React.useCallback(() => {
     lastTouch.current = performance.now();
-  };
+  }, []);
 
   const onKey = (e: React.KeyboardEvent) => {
     let d = 0;
@@ -2906,12 +2908,16 @@ const footerLink = cn(
   focusRing,
 );
 
-const AnimatedWaveFooter: React.FC = () => {
-  const [year, setYear] = useState(2026);
+function subscribeNothing() {
+  return () => {};
+}
 
-  useEffect(() => {
-    setYear(new Date().getFullYear());
-  }, []);
+const getYear = () => new Date().getFullYear();
+const getServerYear = () => 2026;
+
+const AnimatedWaveFooter: React.FC = () => {
+  // En el servidor se usa 2026; el navegador pone el año actual al cargar.
+  const year = React.useSyncExternalStore(subscribeNothing, getYear, getServerYear);
 
   const [footerRef, inView] = useInView<HTMLElement>();
 
@@ -3074,8 +3080,8 @@ export default function Page() {
     // está por entrar en pantalla (o ya quedó arriba). Así no gasta GPU de balde.
     const target = document.getElementById("servicios");
     if (!target || typeof IntersectionObserver === "undefined") {
-      setShowMist(true);
-      return;
+      const id = requestAnimationFrame(() => setShowMist(true));
+      return () => cancelAnimationFrame(id);
     }
     const io = new IntersectionObserver(
       ([entry]) =>
