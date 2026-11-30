@@ -26,7 +26,7 @@ Si falta un dato (precios, fotos, testimonios, etc.), dejar un texto de ejemplo 
 - [x] 12. Video o GIF opcional por demo (campo `video` en DEMO_SLIDES): se pone en public/demos/ y se agrega `video: "/demos/nombre.mp4"` a la demo
 
 ## F. Orden del código
-- [ ] 13. Precios y planes a app/data/plans.ts, con "Desde" y fecha de referencia
+- [x] 13. Precios y planes a app/data/plans.ts, con "Desde" y fecha de referencia (PRICES_UPDATED)
 - [ ] 14. Partir app/page.tsx en componentes dentro de app/components/
 
 ## G. Revisión final
