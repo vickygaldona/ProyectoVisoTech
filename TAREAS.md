@@ -23,7 +23,7 @@ Si falta un dato (precios, fotos, testimonios, etc.), dejar un texto de ejemplo 
 - [x] 11. Logo de VisoTech en el hero (public/logo.webp, sale del ícono de la pestaña)
 
 ## E. Portfolio
-- [ ] 12. Video o GIF opcional por demo (campo `video` en DEMO_SLIDES)
+- [x] 12. Video o GIF opcional por demo (campo `video` en DEMO_SLIDES): se pone en public/demos/ y se agrega `video: "/demos/nombre.mp4"` a la demo
 
 ## F. Orden del código
 - [ ] 13. Precios y planes a app/data/plans.ts, con "Desde" y fecha de referencia

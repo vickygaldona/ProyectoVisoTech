@@ -1268,6 +1268,8 @@ const SiteMenu: React.FC = () => <CircleMenu items={MENU_ITEMS} />;
 
 type Slide = {
   image?: string;
+  /** Video corto (MP4/WebM) o GIF opcional. La imagen queda de respaldo. */
+  video?: string;
   title: string;
   caption?: string;
   alt?: string;
@@ -1282,7 +1284,10 @@ function pad2(n: number): string {
   return n < 10 ? "0" + n : String(n);
 }
 
-/** Imágenes locales: colocá tus capturas en /public con estos nombres. */
+/** Imágenes locales: colocá tus capturas en /public con estos nombres.
+ *  Video opcional por demo: agregá `video: "/demos/nombre.mp4"` (o .webm / .gif).
+ *  Se reproduce silenciado y en loop; si no carga, o la persona tiene
+ *  "reducir movimiento" o "ahorro de datos", se ve la imagen. */
 const DEMO_SLIDES: Slide[] = [
   {
     image: "/imagen1.webp",
@@ -2344,6 +2349,7 @@ const ServicesGrid: React.FC = () => (
 
 type IlSlide = {
   image: string;
+  video?: string;
   title: string;
   caption?: string;
   alt?: string;
@@ -2373,6 +2379,86 @@ function ilLayerOf(
   return i === active ? "on" : i === previous ? "was" : i > active ? "after" : "before";
 }
 
+/* Video o GIF opcional encima de la imagen de cada demo.
+   Solo se monta en la demo activa. No se muestra con "reducir movimiento"
+   ni con "ahorro de datos": en esos casos (o si falla la carga) queda la imagen. */
+
+const getSaveData = () =>
+  Boolean((navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData);
+
+// En el servidor no se muestra el video: el navegador decide al cargar.
+const getServerSaveData = () => true;
+
+const isGif = (src: string) => /\.gif(\?|#|$)/i.test(src);
+
+const IlMotion: React.FC<{ src: string }> = ({ src }) => {
+  const reduce = useReducedMotion();
+  const saveData = React.useSyncExternalStore(subscribeNothing, getSaveData, getServerSaveData);
+  const [ready, setReady] = React.useState(false);
+  const [failed, setFailed] = React.useState(false);
+  const videoRef = React.useRef<HTMLVideoElement>(null);
+  const show = reduce === false && !saveData && !failed;
+
+  // Pausa el video cuando sale de la pantalla o la pestaña queda oculta.
+  React.useEffect(() => {
+    const v = videoRef.current;
+    if (!show || !v) return;
+    v.muted = true;
+    let seen = true;
+    const sync = () => {
+      if (seen && !document.hidden) v.play().catch(() => {});
+      else v.pause();
+    };
+    const io = new IntersectionObserver(([e]) => {
+      seen = e.isIntersecting;
+      sync();
+    });
+    io.observe(v);
+    document.addEventListener("visibilitychange", sync);
+    return () => {
+      io.disconnect();
+      document.removeEventListener("visibilitychange", sync);
+    };
+  }, [show, src]);
+
+  if (!show) return null;
+
+  if (isGif(src)) {
+    return (
+      <Image
+        src={src}
+        alt=""
+        aria-hidden="true"
+        fill
+        unoptimized
+        draggable={false}
+        data-ready={ready ? "1" : "0"}
+        onLoad={() => setReady(true)}
+        onError={() => setFailed(true)}
+        style={{ opacity: ready ? 1 : 0, transition: "opacity .4s ease" }}
+      />
+    );
+  }
+
+  return (
+    <video
+      ref={videoRef}
+      src={src}
+      muted
+      loop
+      autoPlay
+      playsInline
+      preload="metadata"
+      disablePictureInPicture
+      aria-hidden="true"
+      tabIndex={-1}
+      data-ready={ready ? "1" : "0"}
+      onLoadedData={() => setReady(true)}
+      onError={() => setFailed(true)}
+    />
+  );
+};
+
 const IL_CSS = [
   ".il-root{position:relative;width:100%;display:grid;grid-template-columns:minmax(260px,42%) 1fr;gap:clamp(16px,3vw,48px);padding:clamp(16px,4vw,48px);box-sizing:border-box;overflow:hidden;background:var(--il-bg);color:var(--il-ink);outline:none;border-radius:24px;border:1px solid rgba(255,255,255,.1)}",
   ".il-root:focus-visible{box-shadow:inset 0 0 0 2px var(--il-ink)}",
@@ -2389,14 +2475,17 @@ const IL_CSS = [
   ".il-row[data-on='1'] .il-more{grid-template-rows:1fr}",
   ".il-more>span{overflow:hidden;font:400 14px/1.45 ui-sans-serif,system-ui,sans-serif;color:var(--il-muted);padding-top:2px}",
   ".il-pane{position:relative;min-height:0;overflow:hidden;border-radius:12px;background:var(--il-line)}",
-  ".il-pane img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top;display:block;visibility:hidden;transform:scale(1.08)}",
-  ".il-pane img[data-l='on']{visibility:visible;z-index:2;clip-path:inset(0 0 0 0);transform:none;transition:clip-path .85s cubic-bezier(.7,0,.2,1),transform 1.3s cubic-bezier(.2,.7,.2,1)}",
-  ".il-pane img[data-l='was']{visibility:visible;z-index:1;transform:none}",
-  ".il-pane img[data-l='after']{clip-path:inset(0 0 0 100%)}",
-  ".il-pane img[data-l='before']{clip-path:inset(0 100% 0 0)}",
+  ".il-layer{position:absolute;inset:0;visibility:hidden;transform:scale(1.08)}",
+  ".il-layer img,.il-layer video{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:top;display:block}",
+  ".il-layer video{opacity:0;transition:opacity .4s ease}",
+  ".il-layer video[data-ready='1']{opacity:1}",
+  ".il-layer[data-l='on']{visibility:visible;z-index:2;clip-path:inset(0 0 0 0);transform:none;transition:clip-path .85s cubic-bezier(.7,0,.2,1),transform 1.3s cubic-bezier(.2,.7,.2,1)}",
+  ".il-layer[data-l='was']{visibility:visible;z-index:1;transform:none}",
+  ".il-layer[data-l='after']{clip-path:inset(0 0 0 100%)}",
+  ".il-layer[data-l='before']{clip-path:inset(0 100% 0 0)}",
   ".il-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}",
   "@media (max-width:720px){.il-root{grid-template-columns:1fr;grid-template-rows:minmax(0,44%) 1fr}.il-root .il-list{order:2;justify-content:flex-start}.il-pane{order:1}}",
-  "@media (prefers-reduced-motion:reduce){.il-pane img{transition:none!important;transform:none}.il-row,.il-more{transition:none}}",
+  "@media (prefers-reduced-motion:reduce){.il-layer,.il-layer video{transition:none!important;transform:none}.il-row,.il-more{transition:none}}",
 ].join("\n");
 
 const IndexListCarousel: React.FC<IndexListCarouselProps> = ({
@@ -2523,16 +2612,17 @@ const IndexListCarousel: React.FC<IndexListCarouselProps> = ({
       </div>
       <div className="il-pane">
         {slides.map((sl, i) => (
-          <Image
-            key={sl.title}
-            src={sl.image}
-            alt={i === active ? sl.alt || sl.title : ""}
-            fill
-            sizes="(max-width: 720px) 100vw, 60vw"
-            quality={75}
-            draggable={false}
-            data-l={ilLayerOf(i, active, previous)}
-          />
+          <div key={sl.title} className="il-layer" data-l={ilLayerOf(i, active, previous)}>
+            <Image
+              src={sl.image}
+              alt={i === active ? sl.alt || sl.title : ""}
+              fill
+              sizes="(max-width: 720px) 100vw, 60vw"
+              quality={75}
+              draggable={false}
+            />
+            {sl.video && i === active ? <IlMotion key={sl.video} src={sl.video} /> : null}
+          </div>
         ))}
       </div>
       <div className="il-sr" aria-live="polite">
@@ -2547,6 +2637,7 @@ const IL_SLIDES: IlSlide[] = DEMO_SLIDES.filter((s) => s.image).map((s) => ({
   title: s.title,
   caption: s.caption,
   alt: s.alt,
+  video: s.video,
 }));
 
 const Portfolio: React.FC = () => {
