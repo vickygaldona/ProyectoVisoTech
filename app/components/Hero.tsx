@@ -47,7 +47,7 @@ export const Hero: React.FC = () => {
                 id="hero-titulo"
                 className="bg-gradient-to-br from-gray-50 to-gray-400 bg-clip-text pb-1 text-4xl font-bold tracking-tight text-balance text-transparent sm:text-5xl md:text-6xl"
               >
-                VisoTech: webs visuales para negocios y eventos
+                Webs visuales para negocios y eventos
               </h1>
             </motion.div>
 

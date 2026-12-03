@@ -11,17 +11,18 @@ import { Menu, X } from "lucide-react";
 
 /**
  * Menú circular en abanico (adaptado de "circle-menu").
- * - El botón queda fijo abajo al centro; al abrirlo, los accesos se despliegan
- *   en un semicírculo hacia arriba (así nunca se salen de la pantalla).
+ * - El botón queda fijo en la esquina inferior derecha (así no tapa el
+ *   contenido centrado); al abrirlo, los accesos se apilan en columna hacia
+ *   arriba, con la etiqueta a la izquierda, sobre un velo oscuro que los separa
+ *   del contenido.
  * - Cada acceso es un <button> con su acción (sin enlaces vacíos).
  * - Teclado: Tab para recorrer, Escape para cerrar. Clic afuera también cierra.
  * - Respeta "reducir movimiento": sin resortes ni efectos de cierre.
  */
 
 const ITEM_SIZE = 52;
-const RADIUS = 144;
-const ARC_START = 172; // grados: extremo izquierdo del abanico
-const ARC_END = 8; // grados: extremo derecho del abanico
+const STEP = 60; // distancia vertical entre accesos
+const LABEL_SPACE = 140; // lugar a la izquierda para las etiquetas
 const OPEN_STAGGER = 0.025;
 const CLOSE_STAGGER = 0.05;
 const TRIGGER_BG = "#f4f4f5"; // zinc-100
@@ -51,13 +52,11 @@ export type CircleMenuItem = {
   className?: string;
 };
 
-/** Punto del abanico (relativo al centro del botón principal). */
-const pointOnArc = (index: number, total: number) => {
-  const t = total > 1 ? index / (total - 1) : 0.5;
-  const deg = ARC_START + (ARC_END - ARC_START) * t;
-  const rad = (deg * Math.PI) / 180;
-  return { x: Math.cos(rad) * RADIUS, y: -Math.sin(rad) * RADIUS };
-};
+/** Posición de cada acceso (relativa al botón principal): el primero queda arriba. */
+const pointInStack = (index: number, total: number) => ({
+  x: 0,
+  y: -(total - index) * STEP,
+});
 
 type MenuItemProps = {
   item: CircleMenuItem;
@@ -69,7 +68,7 @@ type MenuItemProps = {
 };
 
 const MenuItem = ({ item, index, total, isOpen, reduce, onSelect }: MenuItemProps) => {
-  const { x, y } = pointOnArc(index, total);
+  const { x, y } = pointInStack(index, total);
   const delay = isOpen ? index * OPEN_STAGGER : index * CLOSE_STAGGER;
 
   return (
@@ -92,11 +91,10 @@ const MenuItem = ({ item, index, total, isOpen, reduce, onSelect }: MenuItemProp
       style={{
         height: ITEM_SIZE,
         width: ITEM_SIZE,
-        marginLeft: -ITEM_SIZE / 2,
         pointerEvents: isOpen ? "auto" : "none",
       }}
       className={cn(
-        "absolute bottom-0 left-1/2 flex cursor-pointer items-center justify-center rounded-full bg-neutral-800 text-zinc-100 transition-colors hover:bg-neutral-700",
+        "absolute bottom-0 right-0 flex cursor-pointer items-center justify-center rounded-full bg-neutral-800 text-zinc-100 transition-colors hover:bg-neutral-700",
         focusRing,
         item.className,
       )}
@@ -107,7 +105,7 @@ const MenuItem = ({ item, index, total, isOpen, reduce, onSelect }: MenuItemProp
         aria-hidden="true"
         animate={{ opacity: isOpen ? 1 : 0 }}
         transition={{ duration: reduce ? 0 : 0.2, delay: reduce || !isOpen ? 0 : 0.15 }}
-        className="pointer-events-none absolute left-1/2 top-full mt-1 -translate-x-1/2 whitespace-nowrap text-[11px] font-medium text-zinc-100 [text-shadow:0_1px_8px_rgb(0,0,0)]"
+        className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-neutral-900/90 px-3 py-1 text-sm font-medium text-zinc-100 ring-1 ring-white/10"
       >
         {item.label}
       </motion.span>
@@ -232,10 +230,18 @@ export const CircleMenu: React.FC<{
     <nav
       ref={navRef}
       aria-label={ariaLabel}
-      style={{ width: RADIUS * 2 + ITEM_SIZE, height: RADIUS + ITEM_SIZE }}
+      style={{ width: LABEL_SPACE + ITEM_SIZE, height: total * STEP + ITEM_SIZE }}
       // El contenedor no bloquea clics: solo reciben clics el botón y los accesos.
-      className={cn("pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] left-1/2 z-50 -translate-x-1/2", className)}
+      className={cn("pointer-events-none fixed bottom-[max(1rem,env(safe-area-inset-bottom))] right-[max(1rem,env(safe-area-inset-right))] z-50", className)}
     >
+      {/* Velo oscuro detrás del menú abierto (no bloquea: el clic afuera ya cierra). */}
+      <motion.div
+        aria-hidden="true"
+        initial={false}
+        animate={{ opacity: isOpen ? 1 : 0 }}
+        transition={{ duration: reduce ? 0 : 0.2 }}
+        className="pointer-events-none fixed inset-0 bg-black/60"
+      />
       <div
         id="circle-menu-items"
         role="group"
@@ -245,7 +251,7 @@ export const CircleMenu: React.FC<{
       >
         <motion.div
           animate={ringFx}
-          style={{ transformOrigin: `50% calc(100% - ${ITEM_SIZE / 2}px)` }}
+          style={{ transformOrigin: `calc(100% - ${ITEM_SIZE / 2}px) calc(100% - ${ITEM_SIZE / 2}px)` }}
           className="absolute inset-0"
         >
           {items.map((item, index) => (
@@ -263,7 +269,7 @@ export const CircleMenu: React.FC<{
       </div>
 
       <div
-        className="pointer-events-none absolute bottom-0 left-1/2 z-10 flex -translate-x-1/2 items-center justify-center"
+        className="pointer-events-none absolute bottom-0 right-0 z-10 flex items-center justify-center"
         style={{ height: ITEM_SIZE, width: ITEM_SIZE }}
       >
         <motion.div animate={shakeFx} className="pointer-events-auto">
