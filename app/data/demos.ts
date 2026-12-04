@@ -40,7 +40,7 @@ export const DEMO_SLIDES: Slide[] = [
   {
     image: "/imagen4.webp",
     video: "/demos/bautismo.mp4",
-    href: "https://bautismo-lian.netlify.app",
+    href: "https://invitaciondigitallian.netlify.app",
     title: "Invitación de Primer Año",
     caption: "Invitación digital para eventos.",
     alt: "Captura de la invitación digital para un primer año",
