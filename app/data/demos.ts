@@ -1,5 +1,7 @@
 type Slide = {
   image?: string;
+  /** Captura horizontal opcional (1920×1080) para usarla a pantalla completa. */
+  cover?: string;
   /** Video corto (MP4/WebM) o GIF opcional. La imagen queda de respaldo. */
   video?: string;
   title: string;
@@ -13,6 +15,15 @@ type Slide = {
  *  Se reproduce silenciado y en loop; si no carga, o la persona tiene
  *  "reducir movimiento" o "ahorro de datos", se ve la imagen. */
 export const DEMO_SLIDES: Slide[] = [
+  {
+    image: "/imagen6.webp",
+    cover: "/barber-bg-wide.webp",
+    video: "/demos/barber-bg.mp4",
+    href: "https://barber-bg.vercel.app",
+    title: "BG Barbería",
+    caption: "Sitio web de barbería con reserva de turnos por WhatsApp.",
+    alt: "Captura del sitio web de BG Barbería: una máquina de cortar pelo azul sobre fondo negro",
+  },
   {
     image: "/imagen1.webp",
     video: "/demos/carnet.mp4",

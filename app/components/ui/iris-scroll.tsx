@@ -20,6 +20,8 @@ type Props = {
   ink?: string;
   /** Font weight of the line. */
   weight?: number;
+  /** Optional ring colour around the small circle, so it shows on any ground. */
+  accent?: string;
   className?: string;
 };
 
@@ -31,7 +33,7 @@ const smooth = (t: number) => t * t * (3 - 2 * t);
  * the circle: it grows and drifts to the middle until it fills the screen with the photo inside it, the words
  * turning white where it passes over them and fading as they're covered.
  */
-export function IrisScroll({ text, at, image, children, length = 2, ground = "#f1efe9", ink = "#151515", weight = 600, className = "" }: Props) {
+export function IrisScroll({ text, at, image, children, length = 2, ground = "#f1efe9", ink = "#151515", weight = 600, accent, className = "" }: Props) {
   const host = useRef<HTMLElement>(null);
   const frameRef = useRef<HTMLDivElement>(null);
   const dot = useRef<HTMLSpanElement>(null);
@@ -143,7 +145,7 @@ export function IrisScroll({ text, at, image, children, length = 2, ground = "#f
           <span key={i}>
             {i === slot && (
               <>
-                <span ref={copy === 0 ? dot : undefined} aria-hidden="true" className="inline-block size-[0.68em] rounded-full align-[-0.02em]" />{" "}
+                <span ref={copy === 0 ? dot : undefined} aria-hidden="true" className="inline-block size-[0.68em] rounded-full align-[-0.02em]" style={copy === 0 && accent ? { boxShadow: `0 0 0 0.06em ${accent}` } : undefined} />{" "}
               </>
             )}
             <span className="inline-block py-[0.08em] [clip-path:inset(0_-0.5em)]">
@@ -157,7 +159,7 @@ export function IrisScroll({ text, at, image, children, length = 2, ground = "#f
         {slot >= words.length && (
           <>
             {" "}
-            <span ref={copy === 0 ? dot : undefined} aria-hidden="true" className="inline-block size-[0.68em] rounded-full align-[-0.02em]" />
+            <span ref={copy === 0 ? dot : undefined} aria-hidden="true" className="inline-block size-[0.68em] rounded-full align-[-0.02em]" style={copy === 0 && accent ? { boxShadow: `0 0 0 0.06em ${accent}` } : undefined} />
           </>
         )}
       </span>

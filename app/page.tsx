@@ -2,7 +2,7 @@
 
 // Dependencias: npm i lucide-react framer-motion @next/third-parties
 // Requiere: Next.js (App Router) + TypeScript + Tailwind CSS 4
-// Imágenes del portfolio: public/imagen1.webp ... public/imagen5.webp
+// Imágenes del portfolio: public/imagen1.webp ... public/imagen6.webp
 
 import * as React from "react";
 import { MotionConfig } from "framer-motion";

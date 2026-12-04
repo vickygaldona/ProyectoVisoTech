@@ -7,20 +7,22 @@ import { cn, focusRing } from "../lib/ui";
 
 // Transición entre "Cómo trabajamos" y el portfolio: el círculo de la frase se
 // abre al hacer scroll hasta mostrar a pantalla completa una de las demos.
-const demo = DEMO_SLIDES.find((d) => d.title === "Danger Fitness");
+const demo = DEMO_SLIDES.find((d) => d.title === "BG Barbería");
 
 export function IrisShowcase() {
-  if (!demo?.image) return null;
+  const src = demo?.cover ?? demo?.image;
+  if (!demo || !src) return null;
 
   return (
     <IrisScroll
       text="Cada gran web empieza con una idea chica."
       at={6}
-      image={{ src: demo.image, alt: demo.alt ?? demo.title }}
+      image={{ src, alt: demo.alt ?? demo.title }}
       length={1.5}
       ground="#050d24"
       ink="#f4f4f5"
       weight={700}
+      accent="#12a8f2"
     >
       <div className="flex h-full flex-col justify-end bg-[linear-gradient(0deg,rgba(5,13,36,0.85),transparent_60%)] p-[5vw] pb-[12vh] text-white">
         <h2 className="max-w-[14ch] text-[clamp(2.2rem,6vw,5rem)] leading-[0.95] font-bold tracking-tight">
