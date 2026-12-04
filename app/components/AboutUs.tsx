@@ -14,7 +14,7 @@ export const AboutUs: React.FC = () => (
   >
     <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-12 lg:gap-10">
       <div className="lg:col-span-6">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-300">
+        <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
           Quiénes somos
         </p>
         <h2
@@ -46,13 +46,13 @@ export const AboutUs: React.FC = () => (
       <div className="relative pb-16 lg:col-span-6 lg:self-center">
         <div
           aria-hidden="true"
-          className="absolute inset-x-4 bottom-0 h-44 rounded-[28px] bg-cyan-300 shadow-[0_40px_80px_-16px_rgba(34,211,238,0.55)]"
+          className="absolute inset-x-4 bottom-0 h-44 rounded-[28px] bg-brand shadow-[0_40px_80px_-16px_rgba(18,168,242,0.55)]"
         />
         <ul className="relative z-10 grid gap-4">
           {CONTACTS.map((person) => (
             <li
               key={person.id}
-              className="rounded-[28px] border border-white/10 bg-[radial-gradient(120%_120%_at_30%_10%,#1a1a1a_0%,#0f0f10_60%,#0b0b0c_100%)] p-6 shadow-2xl sm:p-8"
+              className="rounded-[28px] border border-white/10 bg-[radial-gradient(120%_120%_at_30%_10%,#13234a_0%,#0a1633_60%,#071029_100%)] p-6 shadow-2xl sm:p-8"
             >
               <p className="mb-6 flex items-center gap-2 text-sm text-zinc-300">
                 <GraduationCap size={16} aria-hidden="true" />

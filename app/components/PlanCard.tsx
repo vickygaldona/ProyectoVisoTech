@@ -37,11 +37,11 @@ const PLAN_ICONS: Record<PlanIcon, React.ReactNode> = {
 };
 
 const planCard =
-  "relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-black/40 p-7 backdrop-blur-xl transition-colors duration-300 hover:border-white/20";
+  "relative flex flex-col overflow-hidden rounded-3xl border border-white/10 bg-navy-deep/40 p-7 backdrop-blur-xl transition-colors duration-300 hover:border-white/20";
 
 /** Tarjeta dentro del carrusel 3D: sin backdrop-blur (no se lleva bien con transformaciones 3D) y con fondo sólido. */
 const slideCard =
-  "relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-neutral-950/95 p-7 shadow-2xl transition-colors duration-300 hover:border-white/20";
+  "relative flex h-full flex-col overflow-hidden rounded-3xl border border-white/10 bg-navy/95 p-7 shadow-2xl transition-colors duration-300 hover:border-white/20";
 
 const iconBox =
   "flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white";
@@ -79,22 +79,22 @@ export const PlanCard: React.FC<{ plan: Plan; variant?: "grid" | "slide" }> = ({
       className={cn(
         variant === "slide" ? slideCard : cn(planCard, plan.span),
         plan.featured &&
-        "border-cyan-300/30 shadow-[0_0_60px_-15px_rgba(34,211,238,0.45)] hover:border-cyan-300/50",
+        "border-brand/30 shadow-[0_0_60px_-15px_rgba(18,168,242,0.45)] hover:border-brand/50",
       )}
     >
       {plan.featured ? (
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-cyan-400/15 blur-3xl"
+          className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-brand/20 blur-3xl"
         />
       ) : null}
 
       <div className="relative flex items-start justify-between">
-        <div className={cn(iconBox, plan.featured && "border-cyan-300/30 text-cyan-200")}>
+        <div className={cn(iconBox, plan.featured && "border-brand/30 text-brand-light")}>
           {PLAN_ICONS[plan.icon]}
         </div>
         {plan.featured ? (
-          <span className="rounded-full border border-cyan-300/30 bg-cyan-300/10 px-3 py-1 text-xs font-medium text-cyan-200">
+          <span className="rounded-full border border-brand/30 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-light">
             Nuestro foco
           </span>
         ) : null}
@@ -126,7 +126,7 @@ export const PlanCard: React.FC<{ plan: Plan; variant?: "grid" | "slide" }> = ({
               <Check
                 size={16}
                 aria-hidden="true"
-                className="mt-0.5 shrink-0 text-cyan-300"
+                className="mt-0.5 shrink-0 text-brand"
               />
               <span>{item}</span>
             </li>

@@ -40,7 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#000000",
+  themeColor: "#050d24",
 };
 
 // ID de medición de GA4 (formato G-XXXXXXXXXX). Se configura en .env.local

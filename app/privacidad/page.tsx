@@ -31,11 +31,11 @@ function Section({
 
 export default function PrivacidadPage() {
   return (
-    <main className="min-h-screen bg-black px-4 py-16 text-zinc-300 md:px-8">
+    <main className="min-h-screen bg-navy-deep px-4 py-16 text-zinc-300 md:px-8">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-md text-sm text-cyan-300 transition-colors hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
+          className="inline-flex min-h-11 items-center rounded-md text-sm text-brand transition-colors hover:text-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70"
         >
           ← Volver al inicio
         </Link>
@@ -65,7 +65,7 @@ export default function PrivacidadPage() {
             correo a{" "}
             <a
               href={`mailto:${EMAIL}`}
-              className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+              className="text-brand underline underline-offset-4 hover:text-brand-light"
             >
               {EMAIL}
             </a>
@@ -118,7 +118,7 @@ export default function PrivacidadPage() {
               href="https://tools.google.com/dlpage/gaoptout?hl=es"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+              className="text-brand underline underline-offset-4 hover:text-brand-light"
             >
               complemento de inhabilitación de Google Analytics
             </a>
@@ -127,7 +127,7 @@ export default function PrivacidadPage() {
               href="https://policies.google.com/privacy?hl=es"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+              className="text-brand underline underline-offset-4 hover:text-brand-light"
             >
               política de privacidad
             </a>
@@ -216,7 +216,7 @@ export default function PrivacidadPage() {
           Consultá también nuestros{" "}
           <Link
             href="/terminos"
-            className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+            className="text-brand underline underline-offset-4 hover:text-brand-light"
           >
             Términos y condiciones
           </Link>

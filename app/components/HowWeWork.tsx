@@ -35,7 +35,7 @@ export const HowWeWork: React.FC = () => (
   >
     <div className="mx-auto max-w-6xl">
       <div className="mb-12 text-center">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-300">
+        <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
           Cómo trabajamos
         </p>
         <h2
@@ -59,7 +59,7 @@ export const HowWeWork: React.FC = () => (
             <div className="flex items-center justify-between">
               <span
                 aria-hidden="true"
-                className="flex h-11 w-11 items-center justify-center rounded-full bg-cyan-300/10 text-cyan-300 ring-1 ring-cyan-300/30"
+                className="flex h-11 w-11 items-center justify-center rounded-full bg-brand/10 text-brand ring-1 ring-brand/30"
               >
                 {step.icon}
               </span>

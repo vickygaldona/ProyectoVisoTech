@@ -7,15 +7,15 @@ export const metadata: Metadata = {
 };
 
 const focusRing =
-  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep";
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-svh flex-1 flex-col items-center justify-center overflow-hidden bg-black px-4 py-24 text-center text-zinc-50">
+    <main className="relative flex min-h-svh flex-1 flex-col items-center justify-center overflow-hidden bg-navy-deep px-4 py-24 text-center text-zinc-50">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
-        <div className="absolute -left-1/4 -top-1/4 h-1/2 w-1/2 rounded-full bg-purple-600/30 blur-3xl" />
-        <div className="absolute -bottom-1/4 -right-1/4 h-1/2 w-1/2 rounded-full bg-fuchsia-600/25 blur-3xl" />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute -left-1/4 -top-1/4 h-1/2 w-1/2 rounded-full bg-brand-deep/40 blur-3xl" />
+        <div className="absolute -bottom-1/4 -right-1/4 h-1/2 w-1/2 rounded-full bg-brand/30 blur-3xl" />
+        <div className="absolute inset-0 bg-navy-deep/30" />
       </div>
 
       <div className="relative z-10 flex max-w-xl flex-col items-center">

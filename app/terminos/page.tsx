@@ -32,11 +32,11 @@ function Section({
 
 export default function TerminosPage() {
   return (
-    <main className="min-h-screen bg-black px-4 py-16 text-zinc-300 md:px-8">
+    <main className="min-h-screen bg-navy-deep px-4 py-16 text-zinc-300 md:px-8">
       <div className="mx-auto max-w-3xl">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center rounded-md text-sm text-cyan-300 transition-colors hover:text-cyan-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70"
+          className="inline-flex min-h-11 items-center rounded-md text-sm text-brand transition-colors hover:text-brand-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand/70"
         >
           ← Volver al inicio
         </Link>
@@ -135,7 +135,7 @@ export default function TerminosPage() {
             El tratamiento de tus datos personales se explica en nuestra{" "}
             <Link
               href="/privacidad"
-              className="text-cyan-300 underline underline-offset-4 hover:text-cyan-200"
+              className="text-brand underline underline-offset-4 hover:text-brand-light"
             >
               Política de privacidad
             </Link>

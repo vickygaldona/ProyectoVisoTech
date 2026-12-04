@@ -10,6 +10,12 @@
   --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  /* Colores de VisoTech, tomados del logo */
+  --color-brand: #12a8f2;        /* azul del logo */
+  --color-brand-light: #7cd4fa;  /* azul claro para textos y links */
+  --color-brand-deep: #2f5bf0;   /* azul profundo del degradé del logo */
+  --color-navy: #0a1633;         /* azul marino de fondo */
+  --color-navy-deep: #050d24;    /* fondo base (antes negro puro) */
 }
 
 @media (prefers-color-scheme: dark) {

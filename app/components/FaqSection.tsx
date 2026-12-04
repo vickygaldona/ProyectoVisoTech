@@ -13,7 +13,7 @@ export const FaqSection: React.FC = () => (
   >
     <div className="mx-auto max-w-3xl">
       <div className="text-center">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-300">
+        <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
           Preguntas frecuentes
         </p>
         <h2
@@ -40,7 +40,7 @@ export const FaqSection: React.FC = () => (
               <ChevronDown
                 size={18}
                 aria-hidden="true"
-                className="shrink-0 text-cyan-300 transition-transform group-open:rotate-180"
+                className="shrink-0 text-brand transition-transform group-open:rotate-180"
               />
             </summary>
             <p className="px-5 pb-5 text-base leading-relaxed text-zinc-300">{item.answer}</p>

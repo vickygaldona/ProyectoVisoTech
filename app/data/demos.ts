@@ -32,7 +32,7 @@ export const DEMO_SLIDES: Slide[] = [
   {
     image: "/imagen3.webp",
     video: "/demos/danger-fitness.mp4",
-    href: "https://danger-fitness-web.netlify.app",
+    href: "https://danger-fitness.vercel.app",
     title: "Danger Fitness",
     caption: "Sitio web de entrenamiento.",
     alt: "Captura del sitio web de Danger Fitness",
@@ -40,10 +40,10 @@ export const DEMO_SLIDES: Slide[] = [
   {
     image: "/imagen4.webp",
     video: "/demos/bautismo.mp4",
-    href: "https://bautismo-lian.netlify.app",
-    title: "Invitación de Bautismo",
+    href: "https://invitaciondigitallian.netlify.app",
+    title: "Invitación de Primer Año",
     caption: "Invitación digital para eventos.",
-    alt: "Captura de la invitación digital de bautismo",
+    alt: "Captura de la invitación digital para un primer año",
   },
   {
     image: "/imagen5.webp",

@@ -75,19 +75,19 @@ const MIST_FRAGMENT = `
       float shape = smoothstep(0.45 - shape_scaling, 0.55 + shape_scaling, sh + 0.3 * (0.33 - 0.5));
       float mixer = shape;
 
-      // Fondo casi negro y niebla violeta (#A855F7) para combinar con el resto del sitio
-      vec3 bg = vec3(0.0196, 0.0196, 0.0196);
-      vec3 pink = vec3(0.659, 0.333, 0.969);
+      // Fondo azul marino (#050D24) y niebla del azul del logo (#12A8F2)
+      vec3 bg = vec3(0.0196, 0.051, 0.141);
+      vec3 mistColor = vec3(0.071, 0.659, 0.949);
 
       float mistFocus = pow(sin(mixer * PI), 4.2);
 
       float fineMist = noise(uv * 3.5 - t * 1.3) * 0.4 + noise(uv * 1.5 + t * 0.85) * 0.6;
       float combinedDensity = mix(mixer, fineMist, 0.28) * mistFocus;
 
-      vec3 col = mix(bg, pink, smoothstep(0.0, 0.85, combinedDensity));
+      vec3 col = mix(bg, mistColor, smoothstep(0.0, 0.85, combinedDensity));
 
       float highlight = smoothstep(0.42, 0.88, fineMist) * smoothstep(0.12, 0.9, mixer) * mistFocus;
-      col = mix(col, pink * 1.15, highlight * 0.35);
+      col = mix(col, mistColor * 1.15, highlight * 0.35);
 
       vec2 raySource = vec2(0.2, 1.25);
       vec2 rayDir = normalize(v_uv - raySource);
@@ -99,11 +99,11 @@ const MIST_FRAGMENT = `
       rays = smoothstep(0.15, 0.82, rays * 0.5 + 0.5);
 
       float rayGlow = rays * smoothstep(0.15, 0.9, combinedDensity) * (1.1 - v_uv.y) * mistFocus * 0.7;
-      col += pink * rayGlow * 0.38;
+      col += mistColor * rayGlow * 0.38;
 
       float grain = random(gl_FragCoord.xy * 0.15 + t * 0.05);
       float particles = step(0.988, grain) * smoothstep(0.2, 0.9, combinedDensity);
-      col += pink * particles * 0.32;
+      col += mistColor * particles * 0.32;
 
       col = pow(col, vec3(0.92));
 

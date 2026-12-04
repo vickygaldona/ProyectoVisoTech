@@ -24,7 +24,7 @@ const WaveSvg: React.FC<{ className: string }> = ({ className }) => (
 );
 
 const footerLink = cn(
-  "block rounded-md py-1 transition-colors hover:text-cyan-200",
+  "block rounded-md py-1 transition-colors hover:text-brand-light",
   focusRing,
 );
 
@@ -42,7 +42,7 @@ export const AnimatedWaveFooter: React.FC = () => {
     <footer
       ref={footerRef}
       className={cn(
-        "relative overflow-hidden bg-gradient-to-b from-transparent via-black/30 to-cyan-950/30 pt-24",
+        "relative overflow-hidden bg-gradient-to-b from-transparent via-navy-deep/30 to-brand-deep/20 pt-24",
         !inView && "vt-paused",
       )}
     >
@@ -55,8 +55,8 @@ export const AnimatedWaveFooter: React.FC = () => {
           <WaveSvg className="text-slate-700/20" />
         </div>
         <div className="vt-wave-b absolute bottom-0 left-0 flex h-[340px] w-[3600px]">
-          <WaveSvg className="text-cyan-900/25" />
-          <WaveSvg className="text-cyan-900/25" />
+          <WaveSvg className="text-brand/15" />
+          <WaveSvg className="text-brand/15" />
         </div>
       </div>
 

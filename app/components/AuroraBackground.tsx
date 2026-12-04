@@ -37,8 +37,8 @@ export const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
   children,
   starCount = 24,
   gradientColors = [
-    "var(--aurora-color1, rgba(168,85,247,0.2))",
-    "var(--aurora-color2, rgba(79,70,229,0.2))",
+    "var(--aurora-color1, rgba(18,168,242,0.28))",
+    "var(--aurora-color2, rgba(47,91,240,0.28))",
   ],
   pulseDuration = 10,
 }) => {
@@ -50,7 +50,7 @@ export const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
     <div
       ref={rootRef}
       className={cn(
-        "relative flex min-h-svh w-full flex-col items-center justify-center overflow-hidden bg-black text-slate-50",
+        "relative flex min-h-svh w-full flex-col items-center justify-center overflow-hidden bg-navy-deep text-slate-50",
         !inView && "vt-paused",
         className,
       )}
@@ -79,7 +79,7 @@ export const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
             transition={{ duration: 1, ease: "easeInOut" }}
           >
             <motion.div
-              className="absolute -top-1/4 -left-1/4 h-1/2 w-1/2 rounded-full bg-purple-600 opacity-40 blur-3xl will-change-transform"
+              className="absolute -top-1/4 -left-1/4 h-1/2 w-1/2 rounded-full bg-brand-deep opacity-50 blur-3xl will-change-transform"
               animate={{ x: [-50, 50, -50], y: [-20, 20, -20], scale: [1, 1.2, 1] }}
               transition={{
                 duration: 30,
@@ -89,7 +89,7 @@ export const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
               }}
             />
             <motion.div
-              className="absolute -bottom-1/4 -right-1/4 h-1/2 w-1/2 rounded-full bg-fuchsia-600 opacity-40 blur-3xl will-change-transform"
+              className="absolute -bottom-1/4 -right-1/4 h-1/2 w-1/2 rounded-full bg-brand opacity-45 blur-3xl will-change-transform"
               animate={{ x: [50, -50, 50], y: [20, -20, 20], scale: [1, 1.3, 1] }}
               transition={{
                 duration: 40,
@@ -99,7 +99,7 @@ export const AuroraBackground: React.FC<AuroraBackgroundProps> = ({
               }}
             />
             <motion.div
-              className="absolute top-1/3 left-1/3 h-1/3 w-1/3 rounded-full bg-indigo-700 opacity-30 blur-3xl will-change-transform"
+              className="absolute top-1/3 left-1/3 h-1/3 w-1/3 rounded-full bg-brand-deep opacity-35 blur-3xl will-change-transform"
               animate={{ x: [20, -20, 20], y: [-30, 30, -30] }}
               transition={{
                 duration: 50,
