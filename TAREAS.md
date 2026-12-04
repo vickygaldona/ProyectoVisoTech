@@ -42,7 +42,7 @@ Si falta un dato (precios, fotos, testimonios, etc.), dejar un texto de ejemplo 
 - [ ] Sacar y subir las fotos de ustedes: public/equipo/santiago.webp y public/equipo/victoria.webp (cuadradas, unos 200×200 px), y descomentar `photo` en app/lib/contacts.ts
 - [ ] Decidir y escribir las respuestas que faltan del FAQ (hosting y dominio, seña y pagos, rondas de cambios, mantenimiento); están listadas al final de app/data/faq.ts
 - [ ] Confirmar el mes de los precios: `PRICES_UPDATED` en app/data/plans.ts (ahora dice "noviembre de 2026")
-- [ ] Confirmar si Google Analytics está activo (variable NEXT_PUBLIC_GA_ID en Netlify). Si no lo usan, avisar para sacar esa parte de la política de privacidad
+- [ ] Confirmar si Google Analytics está activo (variable NEXT_PUBLIC_GA_ID en Vercel: Settings → Environment Variables). Si no lo usan, avisar para sacar esa parte de la política de privacidad
 - [ ] Logo en buena calidad: el de public/logo.webp sale del ícono de la pestaña (256×256 px). Si tienen el original (SVG o PNG grande), reemplazarlo
 - [ ] Opcional: grabar la pantalla del celular recorriendo cada demo (5 a 10 s) para reemplazar los videos de public/demos/, que hoy son un paneo sobre las capturas
 - [ ] Cuando tengan dominio propio: cambiar SITE_URL en app/site-url.ts
