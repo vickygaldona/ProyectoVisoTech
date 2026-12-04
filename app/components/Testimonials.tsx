@@ -14,7 +14,7 @@ export const Testimonials: React.FC = () => {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-12 text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-300">
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
             Testimonios
           </p>
           <h2
@@ -28,7 +28,7 @@ export const Testimonials: React.FC = () => {
           {TESTIMONIALS.map((t) => (
             <li key={t.name + t.business}>
               <figure className="h-full rounded-3xl border border-white/10 bg-white/[0.04] p-6">
-                <Quote size={22} aria-hidden="true" className="text-cyan-300" />
+                <Quote size={22} aria-hidden="true" className="text-brand" />
                 <blockquote className="mt-4 text-base leading-relaxed text-zinc-200">
                   {t.quote}
                 </blockquote>

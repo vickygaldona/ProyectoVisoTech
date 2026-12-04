@@ -75,7 +75,7 @@ export const PlanFinder: React.FC = () => {
   });
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-white/10 bg-black/40 backdrop-blur-xl">
+    <div className="overflow-hidden rounded-3xl border border-white/10 bg-navy/50 backdrop-blur-xl">
       <div className="grid gap-8 p-5 md:grid-cols-2 md:p-6">
         {groups.map((group) => (
           <fieldset key={group.label} className="min-w-0">
@@ -98,9 +98,9 @@ export const PlanFinder: React.FC = () => {
                   <span
                     aria-hidden="true"
                     className={cn(
-                      "flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-cyan-300/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-black",
+                      "flex size-5 shrink-0 items-center justify-center rounded-md border transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-brand/70 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-navy-deep",
                       checked
-                        ? "border-cyan-300 bg-cyan-300 text-neutral-950"
+                        ? "border-brand bg-brand text-neutral-950"
                         : "border-white/50",
                     )}
                   >

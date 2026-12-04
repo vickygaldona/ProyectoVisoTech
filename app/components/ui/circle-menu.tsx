@@ -38,7 +38,7 @@ const cn = (...classes: Array<string | false | null | undefined>) =>
   classes.filter(Boolean).join(" ");
 
 const focusRing =
-  "outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 focus-visible:ring-offset-2 focus-visible:ring-offset-black";
+  "outline-none focus-visible:ring-2 focus-visible:ring-brand/70 focus-visible:ring-offset-2 focus-visible:ring-offset-navy-deep";
 
 export type CircleMenuItem = {
   id: string;
@@ -94,7 +94,7 @@ const MenuItem = ({ item, index, total, isOpen, reduce, onSelect }: MenuItemProp
         pointerEvents: isOpen ? "auto" : "none",
       }}
       className={cn(
-        "absolute bottom-0 right-0 flex cursor-pointer items-center justify-center rounded-full bg-neutral-800 text-zinc-100 transition-colors hover:bg-neutral-700",
+        "absolute bottom-0 right-0 flex cursor-pointer items-center justify-center rounded-full bg-[#15295a] text-zinc-100 transition-colors hover:bg-[#1d3670]",
         focusRing,
         item.className,
       )}
@@ -105,7 +105,7 @@ const MenuItem = ({ item, index, total, isOpen, reduce, onSelect }: MenuItemProp
         aria-hidden="true"
         animate={{ opacity: isOpen ? 1 : 0 }}
         transition={{ duration: reduce ? 0 : 0.2, delay: reduce || !isOpen ? 0 : 0.15 }}
-        className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-neutral-900/90 px-3 py-1 text-sm font-medium text-zinc-100 ring-1 ring-white/10"
+        className="pointer-events-none absolute right-full top-1/2 mr-3 -translate-y-1/2 whitespace-nowrap rounded-full bg-navy/90 px-3 py-1 text-sm font-medium text-zinc-100 ring-1 ring-white/10"
       >
         {item.label}
       </motion.span>
@@ -240,7 +240,7 @@ export const CircleMenu: React.FC<{
         initial={false}
         animate={{ opacity: isOpen ? 1 : 0 }}
         transition={{ duration: reduce ? 0 : 0.2 }}
-        className="pointer-events-none fixed inset-0 bg-black/60"
+        className="pointer-events-none fixed inset-0 bg-navy-deep/70"
       />
       <div
         id="circle-menu-items"

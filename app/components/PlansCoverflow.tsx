@@ -261,7 +261,7 @@ export const PlansCoverflow: React.FC = () => {
             nudge(1);
           }
         }}
-        className="cursor-grab select-none overflow-hidden rounded-2xl py-6 outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/70 active:cursor-grabbing"
+        className="cursor-grab select-none overflow-hidden rounded-2xl py-6 outline-none focus-visible:ring-2 focus-visible:ring-brand/70 active:cursor-grabbing"
         style={{
           perspective: "calc(var(--cf-card) * 3)",
           // El arrastre horizontal lo manejamos nosotros; la página mantiene el scroll vertical.

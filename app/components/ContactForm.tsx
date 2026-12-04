@@ -84,7 +84,7 @@ export function ContactForm() {
   return (
     <section id="consulta" className="px-5 py-20">
       <div className="mx-auto max-w-xl">
-        <p className="text-center text-sm font-medium uppercase tracking-[0.2em] text-cyan-300">
+        <p className="text-center text-sm font-medium uppercase tracking-[0.2em] text-brand">
           Consulta
         </p>
         <h2 className="mt-3 text-center text-3xl font-semibold text-balance text-zinc-50">
@@ -95,7 +95,7 @@ export function ContactForm() {
         </p>
 
         {sent ? (
-          <div role="status" className="mt-8 rounded-2xl border border-cyan-300/30 bg-cyan-300/10 p-6 text-center text-zinc-50">
+          <div role="status" className="mt-8 rounded-2xl border border-brand/30 bg-brand/10 p-6 text-center text-zinc-50">
             {sent === "whatsapp" ? (
               <>¡Listo! Se abrió WhatsApp con tu consulta. Solo falta que toques enviar.</>
             ) : (
@@ -103,7 +103,7 @@ export function ContactForm() {
                 ¡Listo! Se abrió tu app de mail con la consulta. Solo falta que toques enviar.
                 <span className="mt-2 block text-sm text-zinc-300">
                   Si no se abrió, escribinos a{" "}
-                  <a href={"mailto:" + EMAIL} className={cn("text-cyan-200 underline", focusRing)}>
+                  <a href={"mailto:" + EMAIL} className={cn("text-brand-light underline", focusRing)}>
                     {EMAIL}
                   </a>
                   .
@@ -117,7 +117,7 @@ export function ContactForm() {
                 setSubmitted(false);
                 setMessage("");
               }}
-              className={cn("mt-4 block w-full text-sm text-cyan-200 underline", focusRing)}
+              className={cn("mt-4 block w-full text-sm text-brand-light underline", focusRing)}
             >
               Hacer otra consulta
             </button>
@@ -150,7 +150,7 @@ export function ContactForm() {
               </label>
               <select id="cf-topic" value={topic} onChange={(e) => setTopic(e.target.value)} className={fieldClass}>
                 {FORM_TOPICS.map((t) => (
-                  <option key={t} value={t} className="bg-neutral-900">{t}</option>
+                  <option key={t} value={t} className="bg-navy">{t}</option>
                 ))}
               </select>
             </div>
@@ -166,7 +166,7 @@ export function ContactForm() {
                 className={fieldClass}
               >
                 {CONTACTS.map((c) => (
-                  <option key={c.id} value={c.id} className="bg-neutral-900">{c.name}</option>
+                  <option key={c.id} value={c.id} className="bg-navy">{c.name}</option>
                 ))}
               </select>
             </div>

@@ -16,7 +16,7 @@ export default function OpengraphImage() {
           alignItems: "center",
           justifyContent: "center",
           background:
-            "radial-gradient(circle at 20% 15%, #6b21a8 0%, #1e1b4b 40%, #000000 80%)",
+            "radial-gradient(circle at 20% 15%, #12a8f2 0%, #0a1633 45%, #050d24 80%)",
           color: "#fafafa",
           padding: 80,
         }}
@@ -47,7 +47,7 @@ export default function OpengraphImage() {
             display: "flex",
             marginTop: 56,
             fontSize: 30,
-            color: "#67e8f9",
+            color: "#7cd4fa",
           }}
         >
           San Rafael, Mendoza

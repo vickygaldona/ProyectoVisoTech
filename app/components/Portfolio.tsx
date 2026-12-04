@@ -26,7 +26,7 @@ export const Portfolio: React.FC = () => {
     >
       <div className="mx-auto max-w-6xl">
         <div className="mb-10 text-center">
-          <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-300">
+          <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
             Portfolio
           </p>
           <h2

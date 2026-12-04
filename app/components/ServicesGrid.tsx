@@ -13,7 +13,7 @@ export const ServicesGrid: React.FC = () => (
   >
     <div className="relative mx-auto max-w-6xl">
       <div className="mb-12 text-center">
-        <p className="text-sm font-medium uppercase tracking-[0.2em] text-cyan-300">
+        <p className="text-sm font-medium uppercase tracking-[0.2em] text-brand">
           Servicios y planes
         </p>
         <h2

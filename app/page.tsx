@@ -74,7 +74,7 @@ export default function Page() {
     <MotionConfig reducedMotion="user">
       <StaticCursor variant="ring" size={24} blendMode="exclusion">
         <style>{GLOBAL_CSS}</style>
-        <div className="dark relative min-h-screen overflow-x-clip bg-black text-zinc-50 antialiased">
+        <div className="dark relative min-h-screen overflow-x-clip bg-navy-deep text-zinc-50 antialiased">
           <a
             href="#contenido"
             className={cn(
@@ -88,7 +88,7 @@ export default function Page() {
           <div className="relative">
             <div
               aria-hidden="true"
-              className="pointer-events-none sticky top-0 z-0 -mb-[100svh] h-svh w-full overflow-hidden bg-black"
+              className="pointer-events-none sticky top-0 z-0 -mb-[100svh] h-svh w-full overflow-hidden bg-navy-deep"
             >
               {showMist && !lite ? (
                 <div className="vt-fade-in absolute inset-0">
@@ -96,7 +96,7 @@ export default function Page() {
                 </div>
               ) : null}
               {/* Velo oscuro para que el texto se lea bien sobre la niebla */}
-              <div className="absolute inset-0 bg-black/50" />
+              <div className="absolute inset-0 bg-navy-deep/25" />
             </div>
 
             <div className="relative z-10">
