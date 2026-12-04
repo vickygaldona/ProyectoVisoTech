@@ -12,6 +12,7 @@ import { FaqSection } from "./components/FaqSection";
 import { AnimatedWaveFooter } from "./components/Footer";
 import { Hero } from "./components/Hero";
 import { HowWeWork } from "./components/HowWeWork";
+import { IrisShowcase } from "./components/IrisShowcase";
 import { MistBackground } from "./components/MistBackground";
 import { Portfolio } from "./components/Portfolio";
 import { ServicesGrid } from "./components/ServicesGrid";
@@ -104,6 +105,7 @@ export default function Page() {
                 <Hero />
                 <ServicesGrid />
                 <HowWeWork />
+                <IrisShowcase />
                 <Portfolio />
                 <Testimonials />
                 <AboutUs />
