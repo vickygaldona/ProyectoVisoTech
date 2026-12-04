@@ -1,6 +1,6 @@
 "use client";
 
-// Dependencias: npm i lucide-react framer-motion @next/third-parties react-icons
+// Dependencias: npm i lucide-react framer-motion @next/third-parties
 // Requiere: Next.js (App Router) + TypeScript + Tailwind CSS 4
 // Imágenes del portfolio: public/imagen1.webp ... public/imagen6.webp
 
@@ -18,10 +18,8 @@ import { Portfolio } from "./components/Portfolio";
 import { ServicesGrid } from "./components/ServicesGrid";
 import { SiteMenu } from "./components/SiteMenu";
 import { StaticCursor } from "./components/StaticCursor";
-import { SocialLinks } from "./components/ui/social-links";
-import { EMAIL, FACEBOOK_URL, INSTAGRAM_URL } from "./site-links";
 import { Testimonials } from "./components/Testimonials";
-import { track, waLink } from "./lib/contacts";
+import { track } from "./lib/contacts";
 import { GLOBAL_CSS } from "./lib/global-css";
 import { useLiteMode } from "./lib/hooks";
 import { cn, focusRing } from "./lib/ui";
@@ -119,17 +117,6 @@ export default function Page() {
           </div>
 
           <SiteMenu />
-          {/* Pestañas de redes en el borde izquierdo (solo en pantallas medianas y grandes:
-              en el celular el botón flotante chocaría con el menú de la esquina). */}
-          <SocialLinks
-            showOnMobile={false}
-            links={[
-              { platform: "whatsapp", href: waLink("victoria") },
-              { platform: "instagram", href: INSTAGRAM_URL },
-              { platform: "facebook", href: FACEBOOK_URL },
-              { platform: "mail", href: `mailto:${EMAIL}`, label: "Correo" },
-            ]}
-          />
         </div>
       </StaticCursor>
     </MotionConfig>

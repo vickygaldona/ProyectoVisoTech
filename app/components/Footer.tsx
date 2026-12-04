@@ -1,9 +1,8 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 import { MessageCircle } from "lucide-react";
-import { FaEnvelope, FaFacebook, FaInstagram, FaWhatsapp } from "react-icons/fa6";
-import Footer16 from "./ui/footer-16";
 import { EMAIL, FACEBOOK_URL, INSTAGRAM_URL } from "../site-links";
 import { MagneticWrap, OriginButton } from "./OriginButton";
 import { CONTACTS, openWhatsApp, waLink } from "../lib/contacts";
@@ -61,7 +60,7 @@ export const AnimatedWaveFooter: React.FC = () => {
         </div>
       </div>
 
-      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-16 md:px-8">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 pb-32 md:px-8">
         <div className="grid gap-12 lg:grid-cols-2">
           <section id="contacto" aria-labelledby="contacto-titulo">
             <h2
@@ -91,7 +90,33 @@ export const AnimatedWaveFooter: React.FC = () => {
             </div>
           </section>
 
-          <div className="lg:justify-self-end">
+          <div className="grid grid-cols-2 gap-8">
+            <div>
+              <h3 className="mb-4 text-lg font-semibold text-zinc-50">Enlaces</h3>
+              <nav aria-label="Enlaces del sitio" className="space-y-1 text-sm text-zinc-300">
+                <a href="#inicio" className={footerLink}>
+                  Inicio
+                </a>
+                <a href="#servicios" className={footerLink}>
+                  Servicios y planes
+                </a>
+                <a href="#portfolio" className={footerLink}>
+                  Nuestras demos
+                </a>
+                <a href="#quienes-somos" className={footerLink}>
+                  Quiénes somos
+                </a>
+                <a href="#contacto" className={footerLink}>
+                  Contacto
+                </a>
+                <Link href="/privacidad" className={footerLink}>
+                  Política de privacidad
+                </Link>
+                <Link href="/terminos" className={footerLink}>
+                  Términos y condiciones
+                </Link>
+              </nav>
+            </div>
             <div>
               <h3 className="mb-4 text-lg font-semibold text-zinc-50">WhatsApp</h3>
               <address className="space-y-1 text-sm not-italic text-zinc-300">
@@ -110,32 +135,43 @@ export const AnimatedWaveFooter: React.FC = () => {
                 <p>Argentina</p>
               </address>
             </div>
+            <div className="col-span-2">
+              <h3 className="mb-4 text-lg font-semibold text-zinc-50">
+                Redes y correo
+              </h3>
+              <div className="flex flex-wrap gap-x-6 gap-y-1 text-sm text-zinc-300">
+                <a
+                  href={INSTAGRAM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="VisoTech en Instagram (se abre en una pestaña nueva)"
+                  className={footerLink}
+                >
+                  Instagram
+                </a>
+                <a
+                  href={FACEBOOK_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="VisoTech en Facebook (se abre en una pestaña nueva)"
+                  className={footerLink}
+                >
+                  Facebook
+                </a>
+                <a href={"mailto:" + EMAIL} className={footerLink}>
+                  {EMAIL}
+                </a>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      <Footer16
-        brand="VisoTech"
-        logo="/logo.webp"
-        year={year}
-        note="Todos los derechos reservados."
-        links={[
-          { label: "Inicio", href: "#inicio" },
-          { label: "Servicios y planes", href: "#servicios" },
-          { label: "Nuestras demos", href: "#portfolio" },
-          { label: "Quiénes somos", href: "#quienes-somos" },
-          { label: "Contacto", href: "#contacto" },
-          { label: "Privacidad", href: "/privacidad" },
-          { label: "Términos", href: "/terminos" },
-        ]}
-        socials={[
-          { label: "VisoTech en Instagram", href: INSTAGRAM_URL, icon: <FaInstagram className="size-4" aria-hidden="true" /> },
-          { label: "VisoTech en Facebook", href: FACEBOOK_URL, icon: <FaFacebook className="size-4" aria-hidden="true" /> },
-          { label: "Escribir por WhatsApp", href: waLink("victoria"), icon: <FaWhatsapp className="size-4" aria-hidden="true" /> },
-          { label: `Correo: ${EMAIL}`, href: `mailto:${EMAIL}`, icon: <FaEnvelope className="size-4" aria-hidden="true" /> },
-        ]}
-        className="relative z-10 border-t border-white/10"
-      />
+        <div className="mt-16 border-t border-white/10 pt-8 text-center">
+          <p className="text-sm text-zinc-300">
+            © {year} VisoTech. Todos los derechos reservados.
+          </p>
+        </div>
+      </div>
     </footer>
   );
 };
