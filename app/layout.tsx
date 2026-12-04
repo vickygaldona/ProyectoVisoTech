@@ -43,9 +43,10 @@ export const viewport: Viewport = {
   themeColor: "#050d24",
 };
 
-// ID de medición de GA4 (formato G-XXXXXXXXXX). Se configura en .env.local
-// y en las variables de entorno del hosting. Si no está definido, Analytics no se carga.
-const gaId = process.env.NEXT_PUBLIC_GA_ID;
+// ID de medición de GA4 (propiedad "VisoTech web"). No es secreto: se ve en el
+// código de cualquier página que use Analytics. Si se define NEXT_PUBLIC_GA_ID
+// en el hosting (o en .env.local), se usa ese en su lugar.
+const gaId = process.env.NEXT_PUBLIC_GA_ID || "G-JGQGNGLKQC";
 
 // Datos estructurados para Google: ayudan a que entienda quién es VisoTech
 // y que estas redes y este correo son suyos.
