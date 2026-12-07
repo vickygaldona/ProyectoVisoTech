@@ -63,14 +63,14 @@ export const AboutUs: React.FC = () => (
                   <Image
                     src={person.photo}
                     alt={`Foto de ${person.name}`}
-                    width={56}
-                    height={56}
-                    className="h-14 w-14 shrink-0 rounded-full object-cover ring-2 ring-white/10"
+                    width={80}
+                    height={80}
+                    className="h-20 w-20 shrink-0 rounded-full object-cover ring-2 ring-white/10"
                   />
                 ) : (
                   <span
                     aria-hidden="true"
-                    className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-white/5 text-2xl font-semibold text-zinc-50 ring-2 ring-white/10"
+                    className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-white/5 text-2xl font-semibold text-zinc-50 ring-2 ring-white/10"
                   >
                     {person.initial}
                   </span>

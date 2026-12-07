@@ -18,8 +18,7 @@ export const CONTACTS: readonly Contact[] = [
     number: "5492625649736",
     graduate: "Egresado",
     initial: "S",
-    // COMPLETAR: subir la foto a public/equipo/santiago.webp y descomentar:
-    // photo: "/equipo/santiago.webp",
+    photo: "/equipo/santiago.webp",
   },
   {
     id: "victoria",
@@ -27,8 +26,7 @@ export const CONTACTS: readonly Contact[] = [
     number: "5492604811080",
     graduate: "Egresada",
     initial: "V",
-    // COMPLETAR: subir la foto a public/equipo/victoria.webp y descomentar:
-    // photo: "/equipo/victoria.webp",
+    photo: "/equipo/victoria.webp",
   },
 ];
 

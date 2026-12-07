@@ -19,7 +19,7 @@ Si falta un dato (precios, fotos, testimonios, etc.), dejar un texto de ejemplo 
 - [x] 7. Sección "Cómo trabajamos" (4 pasos, con el texto de sus propios PDFs)
 - [x] 8. Preguntas frecuentes (acordeón accesible; contenido en app/data/faq.ts, solo con datos de los PDFs)
 - [x] 9. Testimonios: sección lista, se muestra sola cuando carguen testimonios reales en app/data/testimonials.ts
-- [x] 10. Fotos en "Quiénes somos": listo para usar; falta subir public/equipo/santiago.webp y victoria.webp y descomentar `photo` en CONTACTS
+- [x] 10. Fotos en "Quiénes somos": fotos de Santiago y Victoria cargadas
 - [x] 11. Logo de VisoTech en el hero (public/logo.webp, sale del ícono de la pestaña)
 
 ## E. Portfolio
@@ -39,7 +39,7 @@ Si falta un dato (precios, fotos, testimonios, etc.), dejar un texto de ejemplo 
 - [ ] Plan mensual (hosting, dominio, cambios chicos)
 - [ ] Reducir los 11 servicios a 3 o 4
 - [ ] Juntar testimonios reales (con permiso del cliente) y cargarlos en app/data/testimonials.ts. Mientras la lista esté vacía, la sección no aparece.
-- [ ] Sacar y subir las fotos de ustedes: public/equipo/santiago.webp y public/equipo/victoria.webp (cuadradas, unos 200×200 px), y descomentar `photo` en app/lib/contacts.ts
+- [x] Sacar y subir las fotos de ustedes: public/equipo/santiago.webp y public/equipo/victoria.webp (cuadradas, unos 200×200 px), y descomentar `photo` en app/lib/contacts.ts
 - [ ] Decidir y escribir las respuestas que faltan del FAQ (hosting y dominio, seña y pagos, rondas de cambios, mantenimiento); están listadas al final de app/data/faq.ts
 - [ ] Confirmar el mes de los precios: `PRICES_UPDATED` en app/data/plans.ts (ahora dice "noviembre de 2026")
 - [x] Google Analytics activo: propiedad "VisoTech web", ID G-JGQGNGLKQC (cargado en app/layout.tsx)
